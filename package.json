@@ -1,0 +1,15 @@
+{
+  "name": "planboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Domain-agnostic visual planning app: Project > Board > Zone > Element",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "setup": "npm run migrate -w server && npm run seed -w server",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "test": "npm test -w server",
+    "db:up": "docker compose up -d"
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}
